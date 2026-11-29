@@ -47,6 +47,10 @@ PROJECTS = [
      "Local control of 433 MHz A-OK blind motors (sold as Motolux and others) with an ESP32 and "
      "a CC1101 radio, about A$15 of parts. Learns your remote, follows it, and adds positions, "
      "scenes and schedules. Install it from your browser."),
+    ("nec-ai-attendant", "Voice engine", "NEC AI phone attendant",
+     "A local AI receptionist for an NEC SL2100. It answers outside calls on the first ring, "
+     "works out who the caller wants, puts them through or takes a message, and announces calls "
+     "in Home Assistant. Speech, voice and language model all run at home, with no cloud."),
     ("joyhome-knx-kernel", "Linux kernel", "JoyHome KNX kernel",
      "A current Linux 6.18 LTS kernel for the JoyHome KNX home server (Rockchip RK3566), which "
      "only shipped with a 2022 kernel. Includes the early hardware watchdog that stops ready-made "
@@ -73,12 +77,15 @@ def svg_open(w: int, h: int, label: str, t: dict) -> list[str]:
     ]
 
 
+GLYPH = ('<g transform="translate(-2 0)"><circle cx="77" cy="128" r="35" fill="none" stroke="{ink}" stroke-width="28"/>'
+         '<path d="M112 163V93L143 142L174 93V163" fill="none" stroke="{ink}" stroke-width="28" '
+         'stroke-linecap="round" stroke-linejoin="round"/><circle cx="214" cy="160" r="17" fill="{ink}"/></g>')
+
+
 def monogram(x: float, y: float, size: float, fill: str, ink: str) -> str:
-    r = size * 56 / 240
-    fs = size * 104 / 240
-    return (f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="{r:.1f}" fill="{fill}"/>'
-            f'<text x="{x+size/2:.1f}" y="{y+size*0.648:.1f}" text-anchor="middle" font-family="{SANS}" '
-            f'font-weight="700" font-size="{fs:.1f}" letter-spacing="{-fs/26:.1f}" fill="{ink}">OM</text>')
+    """The Oliver "OM." mark (brand/logos/oliver in nec-ai-attendant-dashboard), 256 grid, tile radius 56."""
+    return (f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="0 0 256 256">'
+            f'<rect width="256" height="256" rx="56" fill="{fill}"/>{GLYPH.format(ink=ink)}</svg>')
 
 
 def hero(theme: str) -> str:
@@ -126,10 +133,13 @@ def icon(repo: str, x: float, y: float, size: float, theme: str) -> str:
     if not os.path.exists(path):
         path = os.path.join(ICONS, "default.svg")
     with open(path, encoding="utf-8") as f:
-        svg = f.read().strip()
+        svg = re.sub(r"<!--.*?-->", "", f.read(), flags=re.S).strip()
+    if theme == "dark":
+        # Dark mode uses the white tile with a black glyph, as in the brand.
+        svg = svg.replace("#0a0a0a", "#__ink__").replace("#ffffff", "#0a0a0a").replace("#__ink__", "#ffffff")
     svg = re.sub(r"^<svg\b[^>]*>", f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="0 0 256 256">', svg)
     ring = ""
-    if theme == "dark":
+    if False:
         # A black tile on a black card needs an edge to be seen.
         r = size * 56 / 256
         o = size * 8 / 256
@@ -157,11 +167,10 @@ def project(theme: str, idx: int, repo: str, kind: str, title: str, blurb: str) 
 
 
 def avatar() -> str:
-    # Full-bleed square: GitHub crops avatars to a circle, so no rounded corners here.
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">'
-            f'<rect width="1024" height="1024" fill="#000"/>'
-            f'<text x="512" y="660" text-anchor="middle" font-family="Inter" font-weight="700" '
-            f'font-size="400" letter-spacing="-16" fill="#fff">OM</text></svg>')
+    # Full-bleed square: GitHub crops avatars to a circle, so the mark sits well inside it.
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">'
+            '<rect width="1024" height="1024" fill="#000"/>'
+            f'<svg x="192" y="192" width="640" height="640" viewBox="0 0 256 256">{GLYPH.format(ink="#fff")}</svg></svg>')
 
 
 def write(name: str, text: str) -> None:

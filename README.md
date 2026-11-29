@@ -68,6 +68,19 @@
   <a href="https://blinds.maller.com.au/">Install from your browser</a>
 </p>
 
+<a href="https://github.com/olliemaller/nec-ai-attendant">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/project-nec-ai-attendant-dark.svg">
+    <img src="assets/project-nec-ai-attendant-light.svg" width="100%" alt="NEC AI phone attendant">
+  </picture>
+</a>
+
+<p>
+  <a href="https://github.com/olliemaller/nec-ai-attendant"><b>Repository</b></a> ·
+  <a href="https://github.com/olliemaller/nec-ai-attendant-dashboard">Dashboard</a> ·
+  <a href="https://github.com/olliemaller/nec-ai-attendant-writeup">How it was built</a>
+</p>
+
 <a href="https://github.com/olliemaller/joyhome-knx-kernel">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/project-joyhome-knx-kernel-dark.svg">
