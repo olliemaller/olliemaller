@@ -28,7 +28,7 @@ W, P = 880, 40
 NAME = "Oliver Maller"
 TAGLINE = "Smart home, network and homelab tools, built in Melbourne and shared on GitHub."
 ABOUT = ("I build the software that ties homes together: alarm panels, phone systems, blinds, "
-         "fireplaces and KNX lighting, all controlled locally from Home Assistant and Apple Home, "
+         "fireplaces, garage doors and KNX lighting, all controlled locally from Home Assistant and Apple Home, "
          "with no cloud in the middle.")
 
 PROJECTS = [
@@ -42,7 +42,11 @@ PROJECTS = [
     ("ha-escea-fireplace", "Home Assistant integration", "Escea Fireplace for Home Assistant",
      "Escea gas fireplaces, both the Ethernet models and the newer Wi-Fi ones: on and off, "
      "temperature, Boost and Flame effect, the fire's own timers and its diagnostics. Built so "
-     "it can never re-light a fire someone turned off."),
+     "that turning the fire off always wins."),
+    ("ha-ata-garage", "Home Assistant integration", "ATA garage doors for Home Assistant",
+     "Open, close and part-open an ATA Syncro garage door, with its light, lockouts, presets and "
+     "latest activity. Talks to the Wi-Fi hub built into the opener, so it stays on your network "
+     "after pairing."),
     ("aok-blind-bridge", "ESP32 firmware", "A-OK Blind Bridge",
      "Local control of 433 MHz A-OK blind motors (sold as Motolux and others) with an ESP32 and "
      "a CC1101 radio, about A$15 of parts. Learns your remote, follows it, and adds positions, "
@@ -54,7 +58,7 @@ PROJECTS = [
     ("joyhome-knx-kernel", "Linux kernel", "JoyHome KNX kernel",
      "A current Linux 6.18 LTS kernel for the JoyHome KNX home server (Rockchip RK3566), which "
      "only shipped with a 2022 kernel. Includes the early hardware watchdog that stops ready-made "
-     "kernels from booting it, and rebuilds itself every month."),
+     "kernels from booting it, and rebuilds itself every week."),
 ]
 
 
@@ -183,7 +187,7 @@ def main() -> None:
     for theme in THEMES:
         write(f"hero-{theme}.svg", hero(theme))
         write(f"projects-{theme}.svg", heading(theme, "Projects", "Things I've built",
-              "Open source, MIT licensed, and running in my own homes before anyone else's."))
+              "Open source, and running in my own homes before anyone else's."))
         for i, p in enumerate(PROJECTS, 1):
             write(f"project-{p[0]}-{theme}.svg", project(theme, i, *p))
     write("avatar.svg", avatar())

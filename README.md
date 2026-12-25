@@ -1,7 +1,7 @@
 <a href="https://maller.com.au">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <img src="assets/hero-light.svg" width="100%" alt="Oliver Maller. Smart home, network and homelab tools, built in Melbourne and shared on GitHub. I build the software that ties homes together: alarm panels, phone systems, blinds, fireplaces and KNX lighting, all controlled locally from Home Assistant and Apple Home, with no cloud in the middle.">
+    <img src="assets/hero-light.svg" width="100%" alt="Oliver Maller. Smart home, network and homelab tools, built in Melbourne and shared on GitHub. I build the software that ties homes together: alarm panels, phone systems, blinds, fireplaces, garage doors and KNX lighting, all controlled locally from Home Assistant and Apple Home, with no cloud in the middle.">
   </picture>
 </a>
 
@@ -15,7 +15,7 @@
 <a href="https://maller.com.au/#projects">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/projects-dark.svg">
-    <img src="assets/projects-light.svg" width="100%" alt="Projects: things I've built. Open source, MIT licensed, and running in my own homes before anyone else's.">
+    <img src="assets/projects-light.svg" width="100%" alt="Projects: things I've built. Open source, and running in my own homes before anyone else's.">
   </picture>
 </a>
 
@@ -54,6 +54,19 @@
   <a href="https://github.com/olliemaller/ha-escea-fireplace"><b>Repository</b></a> ·
   <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=olliemaller&repository=ha-escea-fireplace&category=integration">Open in HACS</a> ·
   <a href="https://github.com/olliemaller/aioescea">aioescea library</a>
+</p>
+
+<a href="https://github.com/olliemaller/ha-ata-garage">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/project-ha-ata-garage-dark.svg">
+    <img src="assets/project-ha-ata-garage-light.svg" width="100%" alt="ATA garage doors for Home Assistant">
+  </picture>
+</a>
+
+<p>
+  <a href="https://github.com/olliemaller/ha-ata-garage"><b>Repository</b></a> ·
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=olliemaller&repository=ha-ata-garage&category=integration">Open in HACS</a> ·
+  <a href="https://github.com/olliemaller/aioatagarage">aioatagarage library</a>
 </p>
 
 <a href="https://github.com/olliemaller/aok-blind-bridge">
